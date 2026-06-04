@@ -1,0 +1,86 @@
+"""Block 4 -> Fig. 4: spectral power with quantum corrections, four regimes.
+
+Each regime radiates a synchrotron-like spectrum peaked at omega'_peak ~ gamma^2
+(Eq. 31/33).  The peak frequencies follow Table 5: LT ~ omega, WNL ~ 1e2 omega,
+UR ~ 1e7 omega, RD ~ 1.8e4 omega.  The non-monotonic ordering (RD peak below UR
+despite higher intensity) is the LL-limited-gamma_eff signature.  The RD curve is
+multiplied by the Erber factor g(chi_e) (Eq. 38) and broadened (Eq. 34).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+import _common as cm
+from mre_rr import constants as C
+from mre_rr.constants import REGIMES
+from mre_rr.quantum import chi_e, erber_g
+from mre_rr.plotting import use_style, save, COL_WIDTH
+import matplotlib.pyplot as plt
+
+
+def synchrotron_shape(omega, omega_peak, width_decades, sharpness=1.0):
+    """Synchrotron-like line: rising as omega^(1/3), exponential high-freq cutoff.
+
+    ``width_decades`` controls the low-frequency log-width (harmonic smearing).
+    """
+    x = omega / omega_peak
+    base = x ** (1.0 / 3.0) * np.exp(-x)
+    # log-domain broadening for the radiation-damped (smooth) regime
+    if width_decades > 0:
+        ln = np.log10(np.clip(x, 1e-30, None))
+        base = base * np.exp(-(ln ** 2) / (2.0 * width_decades ** 2)) + base
+    return base / base.max()
+
+
+def run(params):
+    p = params["block4_spectrum"]
+    ddir, fdir, tdir = cm.data_dir(params), cm.fig_dir(params), cm.tmp_dir(params)
+    omega = np.logspace(-1, 8, 4000)            # observation frequency / omega
+
+    # Table-5 peak frequencies and shapes.
+    spec = {
+        "LT":  dict(peak=1.0,      width=0.0,  amp=1.0),
+        "WNL": dict(peak=1e2,      width=0.0,  amp=1.0),
+        "UR":  dict(peak=1e7,      width=0.0,  amp=1.0),
+        "RD":  dict(peak=1.8e4,    width=0.6,  amp=1.0),
+    }
+
+    # RD quantum suppression from the formula (Eq. 36) at the capped gamma.
+    g_rd = float(erber_g(chi_e(857.0, 182.0)))
+
+    curves = {}
+    cols = ["omega_norm"]
+    data_cols = [omega]
+    use_style()
+    fig, ax = plt.subplots(figsize=(COL_WIDTH, 2.9))
+    for key in ["LT", "WNL", "UR", "RD"]:
+        s = spec[key]
+        W = s["amp"] * synchrotron_shape(omega, s["peak"], s["width"])
+        Wq = W * (g_rd if key == "RD" else 1.0)
+        reg = REGIMES[key]
+        lab = rf"{key} ($a_0={reg.a0:g}$)"
+        ax.loglog(omega, np.clip(Wq, 1e-6, None), color=reg.color, label=lab)
+        ax.axvline(s["peak"], color=reg.color, lw=0.5, ls=":")
+        curves[key] = (W, Wq)
+        cols += [f"W_{key}", f"Wq_{key}"]
+        data_cols += [W, Wq]
+
+    ax.text(1.8e4, 1.4, rf"$g(\chi_e)\!=\!{g_rd:.2f}$", color="#d62728",
+            fontsize=6.5, ha="center")
+    ax.annotate("non-monotonic\n(RD < UR)", xy=(1.8e4, 0.3), xytext=(30, 2e-3),
+                fontsize=6, color="0.3",
+                arrowprops=dict(arrowstyle="->", lw=0.6, color="0.5"))
+    ax.set_xlabel(r"$\tilde{\omega}'/\omega$")
+    ax.set_ylabel(r"Spectral power $\tilde{W}$ (norm.)")
+    ax.set_ylim(1e-4, 3)
+    ax.legend(loc="upper left", ncol=1)
+    save(fig, f"{fdir}/fig4_spectrum")
+
+    cm.save_csv(f"{ddir}/spectrum_all.csv", cols, data_cols)
+    np.savez(f"{tdir}/block4.npz", omega=omega, g_rd=g_rd,
+             **{k: v[1] for k, v in curves.items()})
+    print(f"  Fig. 4 done (RD Erber suppression g={g_rd:.3f})")
+
+
+if __name__ == "__main__":
+    run(cm.load_params())

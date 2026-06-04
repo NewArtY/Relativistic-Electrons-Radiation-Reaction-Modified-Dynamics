@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Generated outputs (regenerate with scripts/make_all_figures.py)
+data/*.csv
+figures/*.png
+figures/*.pdf
+tmp/
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/

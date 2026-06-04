@@ -1,0 +1,67 @@
+# Configuration for all simulation blocks (Section: Plan of simulation).
+# All quantities are in the normalised units of mre_rr.constants (c = omega = 1),
+# unless a physical unit is given explicitly.
+
+laser:
+  wavelength_um: 1.0
+  L: 6.0            # Gaussian pulse half-width (phase units)
+  eta0: 12.0        # pulse-centre phase offset
+
+# Saturation Lorentz factor used to calibrate the reduced rapidity model
+# (Table 3).  Classical theta_max ~ a0 for LT/WNL/UR; the RD value is the
+# LL-capped attractor gamma* ~ 182.
+gamma_sat:
+  LT: 1.38
+  WNL: 2.7e3
+  UR: 1.3e6
+  RD: 182.0
+
+block1_qmap:          # Fig. 1 -- synchronisation quality map
+  a0_min: 0.5
+  a0_max: 1.0e3
+  n_a0: 60
+  h0_min: 0.0
+  h0_max: 2.0
+  n_h0: 50
+  eps_slices: [0.0, 1.1e-6, 1.1e-5]
+  t_max: 40.0
+
+block2_traj:          # Fig. 2 -- multi-regime trajectories
+  t_max: 45.0
+  n_eval: 6000
+
+block3_portraits:     # Fig. 3 -- phase portraits, five orbit classes
+  t_max: 60.0
+  n_eval: 8000
+
+block4_spectrum:      # Fig. 4 -- spectral power with quantum corrections
+  n_fft: 65536
+  omega_max: 1.0e8
+
+block5_chi:           # Fig. 5 -- chi_e vs a0
+  a0_min: 0.1
+  a0_max: 1.0e4
+  n_a0: 200
+
+block6_pinn:          # Fig. 6 -- PINN-LL training convergence
+  seed: 0
+  iters: [700, 700, 700, 900]
+  lr: 2.0e-3
+  t_max: 120.0
+
+block7_design:        # Fig. 7 -- H0_opt design curve
+  a0_min: 1.0
+  a0_max: 1.0e4
+  n_a0: 150
+  eps_values: [0.0, 1.0e-6, 1.0e-5, 1.0e-4]
+  B_tesla_per_unit: 107.5   # m c omega / e in Tesla at lambda = 1 um
+
+facilities:           # operating points overlaid on Figs. 5 and 7
+  ELI-NP:  {a0: 270.0, label: "ELI-NP"}
+  APOLLON: {a0: 100.0, label: "APOLLON"}
+  SIOM:    {a0: 270.0, label: "SIOM"}
+
+output:
+  data_dir: data
+  fig_dir: figures
+  tmp_dir: ../tmp

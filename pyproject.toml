@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mre-rr"
+version = "1.0.0"
+description = "Radiation-reaction-modified coupled-parameter dynamics of relativistic electrons in Gaussian laser fields"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "N. S. Akintsov" },
+    { name = "A. P. Nevecheria" },
+    { name = "S. N. Andreev" },
+    { name = "Qing-Hua Qin" },
+]
+keywords = ["radiation reaction", "Landau-Lifshitz", "rapidity",
+            "laser-electron", "PINN", "coupled parameters"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/<user>/mre-rr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
