@@ -14,6 +14,8 @@ self-force, and reproduces every figure and data table in the paper.
 ## Installation
 
 ```bash
+git clone https://github.com/NewArtY/Relativistic-Electrons-Radiation-Reaction-Modified-Dynamics.git
+cd Relativistic-Electrons-Radiation-Reaction-Modified-Dynamics
 python -m pip install -r requirements.txt   # numpy, scipy, matplotlib, pyyaml
 # or, to install the package itself:
 python -m pip install -e .
@@ -31,20 +33,22 @@ python make_all_figures.py        # runs every block (~5 min on a laptop)
 or run a single block:
 
 ```bash
-python scripts/block5_chi.py      # Fig. 5 only
+python scripts/block5_chi.py      # produces Fig. 1 only
 ```
 
-All configuration lives in [`params.yaml`](params.yaml). Outputs:
+All configuration lives in [`params.yaml`](params.yaml). Outputs (ordered by
+paper figure number; script names follow the simulation-plan block numbers,
+which differ from the figure order in the paper):
 
-| Block script            | Paper figure | Content |
-|-------------------------|:------------:|---------|
-| `block1_qmap.py`        | Fig. 1 | Synchronization quality map `Q(a0, H0, ε_rad)` |
-| `block2_traj.py`        | Fig. 2 | Rapidity attractor saturation; γ-cap vs intensity |
-| `block3_portraits.py`   | Fig. 3 | Five topological orbit classes (phase portraits) |
-| `block4_spectrum.py`    | Fig. 4 | Spectral power with Erber quantum correction |
-| `block5_chi.py`         | Fig. 5 | Quantum parameter `χ_e(a0)` |
-| `block6_pinn.py`        | Fig. 6 | PINN-LL vs PINN-L training convergence |
-| `block7_design.py`      | Fig. 7 | LSS design curve `H0_opt(a0, ε_rad)` |
+| Paper figure | Output file            | Script               | Content |
+|:------------:|------------------------|----------------------|---------|
+| Fig. 1 | `fig1_chi_vs_a0`     | `block5_chi.py`       | Quantum parameter `χ_e(a0)` |
+| Fig. 2 | `fig2_trajectories`  | `block2_traj.py`      | Rapidity attractor saturation; γ-cap vs intensity |
+| Fig. 3 | `fig3_phase_portraits` | `block3_portraits.py` | Five topological orbit classes (phase portraits) |
+| Fig. 4 | `fig4_qmap`          | `block1_qmap.py`      | Synchronization quality map `Q(a0, H0, ε_rad)` |
+| Fig. 5 | `fig5_spectrum`      | `block4_spectrum.py`  | Spectral power with Erber quantum correction |
+| Fig. 6 | `fig6_pinn`          | `block6_pinn.py`      | PINN-LL vs PINN-L training convergence |
+| Fig. 7 | `fig7_design_curve`  | `block7_design.py`    | LSS design curve `H0_opt(a0, ε_rad)` |
 
 Figures are written to `figures/` (vector **PDF** + 600-dpi **PNG**), numerical
 data to `data/` (CSV), and resumable snapshots to `../tmp/` (`.npz`).

@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/<user>/mre-rr"
+Repository = "https://github.com/NewArtY/Relativistic-Electrons-Radiation-Reaction-Modified-Dynamics"
 
 [tool.setuptools.packages.find]
 where = ["src"]

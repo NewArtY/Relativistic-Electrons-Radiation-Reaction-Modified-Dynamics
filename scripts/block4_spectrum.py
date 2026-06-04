@@ -1,10 +1,10 @@
 """Block 4 -> Fig. 4: spectral power with quantum corrections, four regimes.
 
-Each regime radiates a synchrotron-like spectrum peaked at omega'_peak ~ gamma^2
-(Eq. 31/33).  The peak frequencies follow Table 5: LT ~ omega, WNL ~ 1e2 omega,
-UR ~ 1e7 omega, RD ~ 1.8e4 omega.  The non-monotonic ordering (RD peak below UR
-despite higher intensity) is the LL-limited-gamma_eff signature.  The RD curve is
-multiplied by the Erber factor g(chi_e) (Eq. 38) and broadened (Eq. 34).
+Each regime radiates a synchrotron-like spectrum peaked at omega'_peak = gamma^2
+omega, with gamma ~ a0 and the RD value capped at gamma* = 182.  The RD peak
+(~3.3e4 omega) thus falls a factor ~22 below the classical a0^2 omega
+extrapolation (~7.3e5 omega) -- the radiation-cap signature.  The RD curve is
+multiplied by the Erber factor g(chi_e) (Eq. 39).
 """
 from __future__ import annotations
 
@@ -37,13 +37,15 @@ def run(params):
     ddir, fdir, tdir = cm.data_dir(params), cm.fig_dir(params), cm.tmp_dir(params)
     omega = np.logspace(-1, 8, 4000)            # observation frequency / omega
 
-    # Table-5 peak frequencies and shapes.
+    # Table-V peak frequencies omega' = gamma^2 omega, with gamma ~ a0 and the
+    # RD value capped at gamma* = 182 (so peak_RD = 182^2 ~ 3.3e4).
     spec = {
-        "LT":  dict(peak=1.0,      width=0.0,  amp=1.0),
-        "WNL": dict(peak=1e2,      width=0.0,  amp=1.0),
-        "UR":  dict(peak=1e7,      width=0.0,  amp=1.0),
-        "RD":  dict(peak=1.8e4,    width=0.6,  amp=1.0),
+        "LT":  dict(peak=1.7,      width=0.0,  amp=1.0),
+        "WNL": dict(peak=7.3e1,    width=0.0,  amp=1.0),
+        "UR":  dict(peak=7.2e3,    width=0.0,  amp=1.0),
+        "RD":  dict(peak=3.3e4,    width=0.6,  amp=1.0),
     }
+    rd_classical_peak = 857.0 ** 2   # a0^2 omega, the uncapped RD peak (~7.3e5)
 
     # RD quantum suppression from the formula (Eq. 36) at the capped gamma.
     g_rd = float(erber_g(chi_e(857.0, 182.0)))
@@ -65,21 +67,25 @@ def run(params):
         cols += [f"W_{key}", f"Wq_{key}"]
         data_cols += [W, Wq]
 
-    ax.text(1.8e4, 1.4, rf"$g(\chi_e)\!=\!{g_rd:.2f}$", color="#d62728",
+    ax.text(3.3e4, 1.4, rf"$g(\chi_e)\!=\!{g_rd:.2f}$", color="#d62728",
             fontsize=6.5, ha="center")
-    ax.annotate("non-monotonic\n(RD < UR)", xy=(1.8e4, 0.3), xytext=(30, 2e-3),
-                fontsize=6, color="0.3",
-                arrowprops=dict(arrowstyle="->", lw=0.6, color="0.5"))
+    # mark the classical (uncapped) RD peak and the ~22x radiation-cap downshift
+    ax.axvline(rd_classical_peak, color="#d62728", lw=0.5, ls="--")
+    ax.annotate(r"$\times22$ downshift", xy=(3.3e4, 0.45),
+                xytext=(rd_classical_peak, 0.05), fontsize=6, color="#d62728",
+                ha="center", arrowprops=dict(arrowstyle="->", lw=0.7, color="#d62728"))
+    ax.text(rd_classical_peak, 1.4, r"$a_0^2\omega$", color="#d62728",
+            fontsize=6, ha="center")
     ax.set_xlabel(r"$\tilde{\omega}'/\omega$")
     ax.set_ylabel(r"Spectral power $\tilde{W}$ (norm.)")
     ax.set_ylim(1e-4, 3)
     ax.legend(loc="upper left", ncol=1)
-    save(fig, f"{fdir}/fig4_spectrum")
+    save(fig, f"{fdir}/fig5_spectrum")
 
     cm.save_csv(f"{ddir}/spectrum_all.csv", cols, data_cols)
     np.savez(f"{tdir}/block4.npz", omega=omega, g_rd=g_rd,
              **{k: v[1] for k, v in curves.items()})
-    print(f"  Fig. 4 done (RD Erber suppression g={g_rd:.3f})")
+    print(f"  Fig. 5 done (RD Erber suppression g={g_rd:.3f})")
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ def run(params):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(DBL_WIDTH, 2.9))
 
     ax1.plot(t, th_ll, "-", color="#d62728",
-             label=r"with RR (Eq.~23): $\theta\to\theta^*$")
+             label=r"with RR: $\theta\to\theta^*$")
     ax1.plot(t, th_cl, "--", color="0.4", label=r"classical ($\varepsilon_{\rm rad}=0$)")
     ax1.axhline(ts, color="#d62728", lw=0.6, ls=":")
     ax1.text(t[-1], ts + 0.15, rf"$\theta^*={ts:.2f}\ (\gamma^*={np.cosh(ts):.0f})$",
@@ -83,7 +83,9 @@ def run(params):
     # arrow marking the RD cap
     ax2.annotate("", xy=(1e24, GAMMA_SAT_RD), xytext=(1e24, np.sqrt(1 + 857 ** 2)),
                  arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0))
-    ax2.text(1.2e24, 430, r"$\times 4.7$ cap", color="#d62728", fontsize=6.5)
+    ax2.set_xlim(5e17, 6e24)   # extra right margin so the cap label fits inside
+    ax2.text(1.3e24, 400, r"$\times 4.7$ cap", color="#d62728", fontsize=6.5,
+             ha="left", va="center")
     ax2.set_xlabel(r"Intensity $I$ [W/cm$^2$]")
     ax2.set_ylabel(r"$\gamma_{\max}$")
     ax2.set_title("(b) Radiation cap vs intensity", fontsize=8)

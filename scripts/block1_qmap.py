@@ -65,9 +65,9 @@ def run(params):
     axes[0].set_ylabel(r"$H_0/(mc\omega/e)$")
     cb = fig.colorbar(pcm, ax=axes, shrink=0.9, pad=0.02)
     cb.set_label(r"$Q=\langle\cos\Delta\phi\rangle$", fontsize=8)
-    save(fig, f"{fdir}/fig1_qmap")
+    save(fig, f"{fdir}/fig4_qmap")
     np.savez(f"{tdir}/block1.npz", a0=a0, h0=h0)
-    print("  Fig. 1 done")
+    print("  Fig. 4 done")
 
 
 if __name__ == "__main__":

@@ -52,14 +52,16 @@ def run(params):
         col, ls, lab = styles.get(eps, ("k", "-", str(eps)))
         ax.semilogx(a0, curves[eps], ls, color=col, label=lab)
 
-    # operating points (ELI-NP and SIOM share a0 ~ 270; offset their labels)
-    for name, a0p, off in [("APOLLON", 100.0, (4, -11)),
-                           ("ELI-NP", 270.0, (6, 5)),
-                           ("SIOM", 270.0, (6, -11))]:
+    # operating points; ELI-NP and SIOM share a0 ~ 270 -> single marker/label.
+    # Both labels sit up-left, in the clear band between the RD curve (below)
+    # and the exawatt curve (above), staggered in height so they do not overlap
+    # each other or the axes.
+    for name, a0p, off in [("APOLLON", 100.0, (-5, 4)),
+                           ("ELI-NP / SIOM", 270.0, (-5, 12))]:
         y = 1.0 + 1e-5 * mean_sinh2(a0p)
         ax.plot(a0p, y, "o", color="k", ms=4, zorder=5)
         ax.annotate(name, (a0p, y), textcoords="offset points",
-                    xytext=off, fontsize=6)
+                    xytext=off, fontsize=6, ha="right", va="bottom")
 
     ax.set_xlabel(r"$a_0$")
     ax.set_ylabel(r"$H_0^{\rm opt}/(m c\omega/e)$")

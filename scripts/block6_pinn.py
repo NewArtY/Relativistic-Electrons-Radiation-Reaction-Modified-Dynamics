@@ -67,7 +67,7 @@ def run(params):
                  ha="center", fontsize=7, color="0.4")
     ax1.set_ylabel("Loss")
     ax1.set_title("(a) PINN-LL training (RD regime)", fontsize=8)
-    ax1.legend(loc="upper right", ncol=2, fontsize=6.5)
+    ax1.legend(loc="lower left", ncol=2, fontsize=6.5)
 
     stages = np.arange(1, 5)
     e_ll = [ll.stage_err[s] for s in range(4)]

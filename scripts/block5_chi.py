@@ -52,22 +52,21 @@ def run(params):
     for chi_mark, txt in [(0.1, r"$\chi_e=0.1$"), (1.0, r"$\chi_e=1$"),
                           (5.0, r"$\chi_e=5$")]:
         ax.axhline(chi_mark, color="0.7", lw=0.6, ls=":")
-        ax.text(6e3, chi_mark * 1.2, txt, fontsize=6.5, color="0.4",
-                ha="right")
+        ax.text(0.13, chi_mark * 1.25, txt, fontsize=6.5, color="0.4",
+                ha="left")
     for a0_mark in (1.0, 10.0, 100.0):
         ax.axvline(a0_mark, color="0.85", lw=0.6)
 
     # ELI-NP / SIOM observability band
     ax.axvspan(220, 320, color="orange", alpha=0.12)
-    ax.text(265, chi_class.min() * 2, "ELI-NP\nSIOM", fontsize=6,
-            ha="center", color="0.3")
+    ax.text(265, 12.0, "ELI-NP\nSIOM", fontsize=6, ha="center", color="0.3")
 
     ax.set_xlabel(r"$a_0$")
     ax.set_ylabel(r"Quantum parameter $\chi_e$")
     ax.set_ylim(chi_free.min() * 0.5, chi_class.max() * 2)
-    ax.legend(loc="upper left")
-    save(fig, f"{fdir}/fig5_chi_vs_a0")
-    print("  Fig. 5 done")
+    ax.legend(loc="lower right")
+    save(fig, f"{fdir}/fig1_chi_vs_a0")
+    print("  Fig. 1 done")
 
 
 if __name__ == "__main__":
