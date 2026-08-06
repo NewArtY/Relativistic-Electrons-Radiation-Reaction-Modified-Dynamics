@@ -1,12 +1,15 @@
 # mre-rr — Radiation-reaction-modified coupled-parameter electron dynamics
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+
 Reference implementation and figure-generation code for the paper
 
 > **Radiation-Reaction-Modified Dynamics of Relativistic Electrons in Gaussian
 > Laser Fields: Coupled-Parameter Theory Beyond the Classical Limit**
 > N. S. Akintsov, A. P. Nevecheria, S. N. Andreev, Qing-Hua Qin
-> *Physics of Plasmas* (AIP Publishing), MS #POP26-AR-01032-TR — revised
-> version, August 2026.
+> Submitted to *Physics of Plasmas* (AIP Publishing), MS #POP26-AR-01032-TR.
 
 The code extends the coupled-parameter (rapidity / Lobachevsky-geometry) method
 into the **radiation-dominated regime** by adding the Landau–Lifshitz (LL)
@@ -89,7 +92,10 @@ and the static magnetic field converts as
 B[T] = 1.071×10⁴ · H₀ · (1 µm / λ)                                (Eq. 51)
 ```
 
-## Changes in the revision (MS #POP26-AR-01032-TR)
+## Changes relative to the first submitted version
+
+The code implements the revised physics; the rows below record what changed and
+which referee comment prompted it.
 
 | Referee | Change in the code |
 |---|---|
@@ -123,6 +129,41 @@ B[T] = 1.071×10⁴ · H₀ · (1 µm / λ)                                (Eq. 
   beat it, and `benchmark_timing.py` reports that honestly rather than quoting
   Table VII.
 
+## Citing this code
+
+Every tagged release is archived on [Zenodo](https://zenodo.org) with its own
+DOI; the badge above points at the *concept* DOI, which always resolves to the
+latest version. Please cite **both** the article and the software:
+
+```bibtex
+@article{Akintsov2026RR,
+  author  = {Akintsov, N. S. and Nevecheria, A. P. and Andreev, S. N. and Qin, Qing-Hua},
+  title   = {Radiation-Reaction-Modified Dynamics of Relativistic Electrons in
+             Gaussian Laser Fields: Coupled-Parameter Theory Beyond the
+             Classical Limit},
+  journal = {Physics of Plasmas},
+  year    = {2026},
+  note    = {Submitted, MS \#POP26-AR-01032-TR}
+}
+
+@software{mre_rr_2026,
+  author    = {Akintsov, N. S. and Nevecheria, A. P. and Andreev, S. N. and Qin, Qing-Hua},
+  title     = {{mre-rr}: radiation-reaction-modified coupled-parameter dynamics
+               of relativistic electrons in Gaussian laser fields},
+  version   = {1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.XXXXXXX},
+  url       = {https://doi.org/10.5281/zenodo.XXXXXXX}
+}
+```
+
+GitHub's *"Cite this repository"* button reads [`CITATION.cff`](CITATION.cff)
+and produces the same entries. Release and deposit procedure:
+[`RELEASING.md`](RELEASING.md); version history: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). You may use, modify and redistribute the code,
+including commercially, provided the copyright notice and licence text are
+retained.
