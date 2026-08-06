@@ -1,9 +1,9 @@
 """Block 5 -> Fig. 5: quantum nonlinearity parameter chi_e vs a0.
 
 Analytic (no time integration).  chi_e = a0 * gamma(a0) / a_S for three magnetic
-configurations.  The LL-modified curve uses the radiation-reduced effective
-Lorentz factor gamma_eff = gamma_class / (1 + eps_rad <sinh^2 theta>) (Eq. 19),
-which bends the curve below the classical one once radiation reaction sets in.
+configurations.  The LL-modified curve clamps the Lorentz factor at the
+radiation-damped attractor, gamma -> min(gamma_class, gamma* = 74.3), so it
+bends below the classical one once a0 exceeds sinh theta* = 74.
 """
 from __future__ import annotations
 
@@ -12,24 +12,31 @@ import numpy as np
 import _common as cm
 from mre_rr import constants as C
 from mre_rr.quantum import chi_e
+from mre_rr.rapidity import ALPHA_DEFAULT, gamma_star
 from mre_rr.plotting import use_style, save, COL_WIDTH
 import matplotlib.pyplot as plt
 
 
-def gamma_models(a0):
-    """Three Lorentz-factor models vs a0 (free / classical-opt / LL-opt)."""
+def gamma_models(a0, alpha=ALPHA_DEFAULT):
+    """Three Lorentz-factor models vs a0 (free / classical-opt / LL-opt).
+
+    Referee 2, comment 1.  With the quadratic normalisation the LL-modified
+    branch is not a smooth perturbative reduction of the classical curve but a
+    hard clamp at the attractor, ``gamma -> min(gamma_class, gamma*)`` with
+    ``gamma* = (alpha/eps0)^(1/4) = 74.3`` independent of ``a0``, so
+    ``chi_e = a0 cosh(theta*) / a_S`` grows only linearly beyond
+    ``a0 = sinh theta*`` (caption of Fig. 1).
+    """
     g_free = np.sqrt(1.0 + a0 ** 2)
     g_class = np.sqrt(1.0 + 2.0 * a0 ** 2)            # cyclotron-resonant gain
-    eps = C.eps_rad(a0)
-    sinh2 = 0.5 * a0 ** 2                              # <sinh^2 theta> ~ gamma^2/2
-    g_ll = g_class / (1.0 + eps * sinh2)              # Eq. (19): RR lowers gamma
+    g_ll = np.minimum(g_class, gamma_star(alpha))     # radiation-damped cap
     return g_free, g_class, g_ll
 
 
 def run(params):
     p = params["block5_chi"]
     a0 = np.logspace(np.log10(p["a0_min"]), np.log10(p["a0_max"]), p["n_a0"])
-    g_free, g_class, g_ll = gamma_models(a0)
+    g_free, g_class, g_ll = gamma_models(a0, float(params.get('radiation_reaction', {}).get('alpha', ALPHA_DEFAULT)))
     chi_free = chi_e(a0, g_free)
     chi_class = chi_e(a0, g_class)
     chi_ll = chi_e(a0, g_ll)

@@ -90,10 +90,11 @@ class PINNResult:
     stage_err: dict = field(default_factory=dict)      # error vs reference
     theta_pred: np.ndarray | None = None
     t: np.ndarray | None = None
+    net: object | None = None          # the trained network (timing benchmarks)
 
 
 class PINN:
-    """4 x 64 tanh PINN for the rapidity equation (Eq. 23)."""
+    """4 x 64 tanh PINN for the rapidity equation (Eq. 28)."""
 
     def __init__(self, n_freq=16, width=64, depth=4, t_max=20.0, seed=0):
         self.rng = np.random.default_rng(seed)
@@ -132,27 +133,36 @@ class PINN:
                 p[k] -= lr * mhat / (np.sqrt(vhat) + eps)
 
     # -- losses ----------------------------------------------------------- #
-    def _physics_grad(self, t_col, alpha, eps, with_ll, h=1e-2):
-        """Gradient and value of the physics residual loss (Eqs. 41-42)."""
+    def _physics_grad(self, t_col, alpha, eps0, with_ll, h=1e-2):
+        """Gradient and value of the physics residual loss (Eqs. 41-42).
+
+        The LL term is the quadratic-normalisation damping of Eq. (13),
+        ``eps0 sinh^3 theta cosh theta`` (referee 2, comment 1); the submitted
+        version used ``eps_rad sinh theta cosh theta``, one power of
+        ``sinh theta`` weaker.
+        """
         Xp, X0, Xm = (self.features(t_col + h), self.features(t_col),
                       self.features(t_col - h))
         yp, cp = _forward(self.params, Xp)
         y0, c0 = _forward(self.params, X0)
         ym, cm = _forward(self.params, Xm)
         dtheta = (yp - ym) / (2 * h)
-        # clamp the argument of the hyperbolic terms to keep the stiff LL
-        # residual finite if the network transiently predicts a large rapidity
-        yc = np.clip(y0, -3.0, 12.0)
+        # Clamp the argument of the hyperbolic terms to keep the stiff LL
+        # residual finite if the network transiently predicts a large rapidity.
+        # The bound is tighter than before because the damping now grows as
+        # sinh^3 rather than sinh; theta* = 5.00, so 8 leaves ample headroom.
+        yc = np.clip(y0, -3.0, 8.0)
+        sh, ch = np.sinh(yc), np.cosh(yc)
         drive = alpha * np.tanh(yc)
-        rhs = drive - eps * np.sinh(yc) * np.cosh(yc) if with_ll else drive
+        rhs = drive - eps0 * sh ** 3 * ch if with_ll else drive
         r = dtheta - rhs
         N = len(t_col)
         loss = float(np.mean(r ** 2))
         # dF/dtheta
         if with_ll:
-            dF = alpha / np.cosh(yc) ** 2 - eps * np.cosh(2 * yc)
+            dF = alpha / ch ** 2 - eps0 * (3.0 * sh ** 2 * ch ** 2 + sh ** 4)
         else:
-            dF = alpha / np.cosh(yc) ** 2
+            dF = alpha / ch ** 2
         c = 2.0 * r / N
         grads = _axpy(None, _backward_weighted(self.params, cp, c / (2 * h)), 1.0)
         grads = _axpy(grads, _backward_weighted(self.params, cm, -c / (2 * h)), 1.0)
@@ -205,7 +215,10 @@ def train_curriculum(gamma_sat, eps_target, *, with_ll=True, seed=0,
 
     # alpha ramp (stage II), eps ramp (stage III)
     a_ramp = np.linspace(0.05 * alpha_target, alpha_target, iters[1])
-    e_ramp = np.logspace(-8, np.log10(eps_target), iters[2])
+    # Four decades of ramp below the target, independent of its magnitude
+    # (eps0 = 1.18e-8 is much smaller than the old linear eps_rad ~ 1e-5).
+    e_ramp = np.logspace(np.log10(eps_target) - 4.0, np.log10(eps_target),
+                         iters[2])
 
     def err_vs_ref():
         pred = net.predict(t_ref)
@@ -253,5 +266,5 @@ def train_curriculum(gamma_sat, eps_target, *, with_ll=True, seed=0,
 
     res = PINNResult(history={k: np.asarray(v) for k, v in hist.items()},
                      stage_iters=stage_iters, stage_err=stage_err,
-                     theta_pred=net.predict(t_ref), t=t_ref)
+                     theta_pred=net.predict(t_ref), t=t_ref, net=net)
     return res

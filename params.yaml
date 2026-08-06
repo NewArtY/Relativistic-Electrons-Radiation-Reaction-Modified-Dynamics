@@ -7,14 +7,23 @@ laser:
   L: 6.0            # Gaussian pulse half-width (phase units)
   eta0: 12.0        # pulse-centre phase offset
 
+# Radiation reaction, quadratic normalisation eps_rad = eps0 a0^2 (Eq. 10).
+# Referee 2, comment 1: the submitted version used the linear eps0 a0.
+radiation_reaction:
+  alpha: 0.36           # alpha/omega = omega_0 Q  (Eq. 30, Appendix D)
+  f_pulse_avg: 0.55     # <sinh^4 theta> / sinh^4 theta_peak, Gaussian envelope
+  # Derived, not free: eps0 = 4 pi r_e / 3 lambda = 1.180e-8 at 1 um,
+  # theta* = 1/2 arcsinh(2 sqrt(alpha/eps0)) = 5.00, gamma* = 74.3,
+  # independent of a0.  See mre_rr.rapidity.
+
 # Saturation Lorentz factor used to calibrate the reduced rapidity model
-# (Table 3).  Classical theta_max ~ a0 for LT/WNL/UR; the RD value is the
-# LL-capped attractor gamma* ~ 182.
+# (Table III).  Classical theta_max ~ a0 for LT/WNL; UR and RD both settle on
+# the LL-capped attractor gamma* = 74.3 (was 182 with the linear eps_rad).
 gamma_sat:
   LT: 1.38
   WNL: 2.7e3
   UR: 1.3e6
-  RD: 182.0
+  RD: 74.3
 
 block1_qmap:          # Fig. 1 -- synchronisation quality map
   a0_min: 0.5
@@ -49,12 +58,15 @@ block6_pinn:          # Fig. 6 -- PINN-LL training convergence
   lr: 2.0e-3
   t_max: 120.0
 
-block7_design:        # Fig. 7 -- H0_opt design curve
+block7_design:        # Fig. 7 -- H0_opt design curve, two panels
   a0_min: 1.0
-  a0_max: 1.0e4
-  n_a0: 150
-  eps_values: [0.0, 1.0e-6, 1.0e-5, 1.0e-4]
-  B_tesla_per_unit: 107.5   # m c omega / e in Tesla at lambda = 1 um
+  a0_max: 3.0e3
+  n_a0: 600
+  lambdas_um: [1.0, 2.0, 5.0, 10.0]   # panel (b): absolute field vs wavelength
+  # Referee 1, comment 2: B0 = m c omega / e = 1.071e4 T at lambda = 1 um.
+  # The submitted version used 107.5 T -- low by a factor of 100.
+  B_tesla_per_unit: 1.0710e4
+  B_lab_record_tesla: 1.2e3           # shaded band of demonstrated fields
 
 facilities:           # operating points overlaid on Figs. 5 and 7
   ELI-NP:  {a0: 270.0, label: "ELI-NP"}

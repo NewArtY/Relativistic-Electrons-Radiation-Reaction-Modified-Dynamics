@@ -19,7 +19,7 @@ import numpy as np
 
 import _common as cm
 from mre_rr import constants as C
-from mre_rr.rapidity import alpha_from_saturation, theta_star, contraction_rate
+from mre_rr.rapidity import ALPHA_DEFAULT, theta_star, contraction_rate
 from mre_rr.plotting import use_style, save, DBL_WIDTH
 import matplotlib.pyplot as plt
 
@@ -70,11 +70,15 @@ def rad_damped_linear(t, Lam):
 def run(params):
     ddir, fdir, tdir = cm.data_dir(params), cm.fig_dir(params), cm.tmp_dir(params)
 
-    # attractor contraction rate for the RD regime (sets the spiral pitch)
-    eps_rd = C.eps_rad(857.0)
-    alpha = alpha_from_saturation(182.0, eps_rd)
-    ts = theta_star(alpha, eps_rd)
-    Lam = contraction_rate(ts, alpha, eps_rd)
+    # Attractor contraction rate for the RD regime (sets the spiral pitch).
+    # With the quadratic normalisation eps_rad = eps0 a0^2 the attractor is
+    # amplitude-independent: alpha = omega_0 Q = 0.36 omega fixes gamma* = 74.3
+    # (referee 2, comments 1 and 4), so no calibration to a quoted gamma_sat is
+    # needed any more.
+    rr = params.get("radiation_reaction", {})
+    alpha = float(rr.get("alpha", ALPHA_DEFAULT))
+    ts = theta_star(alpha)
+    Lam = contraction_rate(ts, alpha)
     Lam_vis = 0.12   # spiral contraction rate for visualisation (few-cycle view)
 
     t = np.linspace(0, 8 * np.pi, 4000)

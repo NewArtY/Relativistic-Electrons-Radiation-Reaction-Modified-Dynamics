@@ -14,6 +14,7 @@ import numpy as np
 import _common as cm
 from mre_rr import constants as C
 from mre_rr.pinn import train_curriculum
+from mre_rr.rapidity import ALPHA_DEFAULT, gamma_star
 from mre_rr.plotting import use_style, save, COL_WIDTH
 import matplotlib.pyplot as plt
 
@@ -21,14 +22,19 @@ import matplotlib.pyplot as plt
 def run(params):
     p = params["block6_pinn"]
     ddir, fdir, tdir = cm.data_dir(params), cm.fig_dir(params), cm.tmp_dir(params)
-    eps_rd = C.eps_rad(857.0)
+    # Quadratic normalisation (referee 2, comment 1): the reduced model is
+    # driven by the wavelength coupling eps0, and the attractor gamma* = 74.3
+    # is amplitude-independent.
+    alpha = float(params.get("radiation_reaction", {}).get("alpha",
+                                                           ALPHA_DEFAULT))
+    g_star = gamma_star(alpha)
     iters = tuple(int(x) for x in p["iters"])
 
     print("  training PINN-LL ...")
-    ll = train_curriculum(182.0, eps_rd, with_ll=True, seed=int(p["seed"]),
+    ll = train_curriculum(g_star, C.EPS0, with_ll=True, seed=int(p["seed"]),
                           iters=iters, lr=p["lr"])
     print("  training PINN-L  ...")
-    l = train_curriculum(182.0, eps_rd, with_ll=False, seed=int(p["seed"]),
+    l = train_curriculum(g_star, C.EPS0, with_ll=False, seed=int(p["seed"]),
                          iters=iters, lr=p["lr"])
 
     h = ll.history

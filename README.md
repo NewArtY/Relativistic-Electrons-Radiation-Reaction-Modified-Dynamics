@@ -5,7 +5,8 @@ Reference implementation and figure-generation code for the paper
 > **Radiation-Reaction-Modified Dynamics of Relativistic Electrons in Gaussian
 > Laser Fields: Coupled-Parameter Theory Beyond the Classical Limit**
 > N. S. Akintsov, A. P. Nevecheria, S. N. Andreev, Qing-Hua Qin
-> *Matter and Radiation at Extremes* (submitted).
+> *Physics of Plasmas* (AIP Publishing), MS #POP26-AR-01032-TR — revised
+> version, August 2026.
 
 The code extends the coupled-parameter (rapidity / Lobachevsky-geometry) method
 into the **radiation-dominated regime** by adding the Landau–Lifshitz (LL)
@@ -37,18 +38,24 @@ python scripts/block5_chi.py      # produces Fig. 1 only
 ```
 
 All configuration lives in [`params.yaml`](params.yaml). Outputs (ordered by
-paper figure number; script names follow the simulation-plan block numbers,
-which differ from the figure order in the paper):
+paper figure number; **script names follow the simulation-plan block numbers,
+which differ from the figure order in the paper** — e.g. `block1_qmap.py`
+produces Fig. 4 and `block5_chi.py` produces Fig. 1):
 
 | Paper figure | Output file            | Script               | Content |
 |:------------:|------------------------|----------------------|---------|
 | Fig. 1 | `fig1_chi_vs_a0`     | `block5_chi.py`       | Quantum parameter `χ_e(a0)` |
 | Fig. 2 | `fig2_trajectories`  | `block2_traj.py`      | Rapidity attractor saturation; γ-cap vs intensity |
 | Fig. 3 | `fig3_phase_portraits` | `block3_portraits.py` | Five topological orbit classes (phase portraits) |
-| Fig. 4 | `fig4_qmap`          | `block1_qmap.py`      | Synchronization quality map `Q(a0, H0, ε_rad)` |
+| Fig. 4 | `fig4_qmap`          | `block1_qmap.py`      | Synchronization quality map `Q(a0, H0)` vs coupling `ε₀` |
 | Fig. 5 | `fig5_spectrum`      | `block4_spectrum.py`  | Spectral power with Erber quantum correction |
 | Fig. 6 | `fig6_pinn`          | `block6_pinn.py`      | PINN-LL vs PINN-L training convergence |
-| Fig. 7 | `fig7_design_curve`  | `block7_design.py`    | LSS design curve `H0_opt(a0, ε_rad)` |
+| Fig. 7 | `fig7_design_curve`  | `block7_design.py`    | LSS design curve `H0_opt(a0)`; absolute field in tesla |
+
+There is also `scripts/benchmark_timing.py` (absolute PINN vs DOP853 wall-clock
+times, referee 2 comment 6) — read the SCOPE note in its docstring before
+comparing its ratio with Table VII — and `scripts/reference/`, which keeps the
+upstream scripts from the revision round verbatim.
 
 Figures are written to `figures/` (vector **PDF** + 600-dpi **PNG**), numerical
 data to `data/` (CSV), and resumable snapshots to `../tmp/` (`.npz`).
@@ -60,7 +67,7 @@ data to `data/` (CSV), and resumable snapshots to `../tmp/` (`.npz`).
 | `constants.py`| Unit system, the four intensity regimes, `ε_rad(a0)`, Schwinger `a_S` |
 | `fields.py`   | Gaussian-envelope plane wave + co-axial solenoid field |
 | `dynamics.py` | Full 3-D Lorentz + Landau–Lifshitz integration (SciPy DOP853) |
-| `rapidity.py` | Reduced 1-D rapidity master equation; attractor `θ*`, rate `Λ` (Eqs. 16–29) |
+| `rapidity.py` | Reduced 1-D rapidity master equation; attractor `θ*`, rate `Λ`; integration in `t` **and** in the retarded phase `η` |
 | `quantum.py`  | Quantum parameter `χ_e` and the Erber function `g(χ_e)` (Eqs. 11–14, 36) |
 | `spectra.py`  | Spectral power via FFT of the radiation integrand |
 | `pinn.py`     | Pure-NumPy Physics-Informed Neural Network with the LL residual (Sec. 7) |
@@ -70,8 +77,27 @@ data to `data/` (CSV), and resumable snapshots to `../tmp/` (`.npz`).
 
 Normalized units `c = ω = m_e = e = 1`: time in `1/ω`, length in `c/ω`,
 momentum in `m_e c` (so `u = γβ`), fields in `m_e c ω / e` (laser amplitude
-`a0`). The radiation-reaction parameter is `ε_rad = (2 r_e ω / 3c) a0 ≈
-1.3×10⁻⁸ a0` at `λ = 1 µm` (Eq. 8).
+`a0`). The radiation-reaction parameter is **quadratic** in the amplitude,
+
+```
+ε_rad = ε₀ a0²,   ε₀ = 4π r_e / (3λ) = 1.180×10⁻⁸  at λ = 1 µm   (Eq. 10)
+```
+
+and the static magnetic field converts as
+
+```
+B[T] = 1.071×10⁴ · H₀ · (1 µm / λ)                                (Eq. 51)
+```
+
+## Changes in the revision (MS #POP26-AR-01032-TR)
+
+| Referee | Change in the code |
+|---|---|
+| R2.1 | `ε_rad = ε₀a0²`, not `ε₀a0`. The damping term became `ε₀ sinh³θ coshθ`; the attractor is now `γ* = (α/ε₀)^(1/4) = 74.3` (was 182) and is **independent of `a0`**, so the radiation cap is a factor 11.5, not 4.7. Propagated through `constants.py`, `rapidity.py`, `pinn.py` and every block. |
+| R2.5 | Fig. 2 panel (a) is now integrated **in the retarded phase `η`** (`rapidity.solve_rapidity_eta`, DOP853, rtol 1e-11) instead of being differentiated on a uniform `t` grid, which is what produced the spurious kink. |
+| R2.4 | `α` is no longer calibrated from a quoted `γ_sat`; it is `α = ω₀Q = 0.36 ω`, set in `params.yaml` under `radiation_reaction`. |
+| R1.2 | `B_tesla_per_unit` corrected from **107.5 T to 1.071×10⁴ T** — the submitted value was low by a factor of 100. Fig. 7 gained a second panel with the absolute field and the ≤1.2 kT band of demonstrated laboratory fields. |
+| R2.6 | Added `scripts/benchmark_timing.py`. |
 
 ## Modeling notes
 
@@ -80,18 +106,22 @@ momentum in `m_e c` (so `u = γβ`), fields in `m_e c ω / e` (laser amplitude
   illustrate the attractor, the orbit topology, and the design curves use the
   *reduced* coupled-parameter master equation `rapidity.py` (Eq. 23), which is
   what the paper’s analytic results are based on.
-* **Calibration.** The reduced driving rate `α` is fixed per regime from the
-  quoted saturation Lorentz factor (Table 3), so the 1-D surrogate reproduces
-  the manuscript hierarchy without re-deriving the prior coupled-parameter
-  papers. `mean_sinh2(a0)` in Block 7 is calibrated to the +20 % RD solenoid
-  correction (Sec. 4.2). These choices are documented in the corresponding
-  source files.
+* **No free calibration any more.** The reduced driving rate is
+  `α = ω₀Q = 0.36 ω` (Eq. 30, Appendix D), and the attractor follows from it
+  without reference to a quoted `γ_sat`. The one remaining empirical factor is
+  the Gaussian pulse average `f = 0.55` entering the resonance-shift bias
+  (`F_PULSE_AVG` in `rapidity.py`); it is what makes the shift saturate at
+  `ε₀⟨sinh⁴θ⟩ → f α tanh²θ* ≈ 0.20`.
 * **Erber function.** `quantum.erber_g` implements the rational fit Eq. (36)
   verbatim; the figures evaluate it directly for self-consistency.
 * **PINN.** A lightweight NumPy reference implementation; it reproduces the
-  *qualitative* benchmark of Table 6 (PINN-LL restores physical consistency in
-  the stiff RD regime where the classical PINN-L runs away). The production
-  numbers in Table 6 were obtained with a GPU/PyTorch implementation.
+  *qualitative* benchmark of Table VI (PINN-LL restores physical consistency in
+  the stiff RD regime where the classical PINN-L runs away — the measured error
+  ratio is ~2×10³). The absolute timings of Table VII were obtained with the
+  companion PyTorch implementation; on the reduced 1-D problem solved here the
+  DOP853 reference is already so cheap that the NumPy surrogate does **not**
+  beat it, and `benchmark_timing.py` reports that honestly rather than quoting
+  Table VII.
 
 ## License
 

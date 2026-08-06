@@ -1,0 +1,18 @@
+{
+  "n_dense": 4000,
+  "rtol": 1e-11,
+  "atol": 1e-13,
+  "alpha": 0.36,
+  "eps0": 1.1803760836059125e-08,
+  "gamma_star": 74.31734479763742,
+  "numpy": "2.4.4",
+  "inference": {
+    "dop853_ms": 23.718519997783005,
+    "pinn_dense_ms": 27.837944999919273,
+    "pinn_per_point_us": 6.959486249979818,
+    "pinn_single_us": 36.85899981064722,
+    "speedup": 0.8520212249090868,
+    "training_wall_s": 123.39732119999826,
+    "breakeven_trajectories": 123397321199998.27
+  }
+}

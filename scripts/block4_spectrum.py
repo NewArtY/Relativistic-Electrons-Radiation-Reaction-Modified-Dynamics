@@ -1,10 +1,11 @@
 """Block 4 -> Fig. 4: spectral power with quantum corrections, four regimes.
 
 Each regime radiates a synchrotron-like spectrum peaked at omega'_peak = gamma^2
-omega, with gamma ~ a0 and the RD value capped at gamma* = 182.  The RD peak
-(~3.3e4 omega) thus falls a factor ~22 below the classical a0^2 omega
-extrapolation (~7.3e5 omega) -- the radiation-cap signature.  The RD curve is
-multiplied by the Erber factor g(chi_e) (Eq. 39).
+omega, with gamma ~ a0 and the UR/RD values capped at the attractor
+gamma* = 74.3.  The RD peak (~5.5e3 omega) thus falls a factor ~133 below the
+classical a0^2 omega extrapolation (~7.3e5 omega) -- the radiation-cap
+signature, deepened by the quadratic normalisation eps_rad = eps0 a0^2 (referee
+2, comment 1).  The RD curve is multiplied by the Erber factor g(chi_e).
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import _common as cm
 from mre_rr import constants as C
 from mre_rr.constants import REGIMES
 from mre_rr.quantum import chi_e, erber_g
+from mre_rr.rapidity import ALPHA_DEFAULT, gamma_star
 from mre_rr.plotting import use_style, save, COL_WIDTH
 import matplotlib.pyplot as plt
 
@@ -38,17 +40,22 @@ def run(params):
     omega = np.logspace(-1, 8, 4000)            # observation frequency / omega
 
     # Table-V peak frequencies omega' = gamma^2 omega, with gamma ~ a0 and the
-    # RD value capped at gamma* = 182 (so peak_RD = 182^2 ~ 3.3e4).
+    # UR/RD values capped at the attractor gamma* = 74.3 (referee 2, comment 1:
+    # with eps_rad = eps0 a0^2 the cap is amplitude-independent and lies a
+    # factor 11.5, not 4.7, below the classical RD value).
+    g_star = gamma_star(float(params.get("radiation_reaction", {})
+                              .get("alpha", ALPHA_DEFAULT)))
+    peak_capped = g_star ** 2                     # ~5.5e3
     spec = {
-        "LT":  dict(peak=1.7,      width=0.0,  amp=1.0),
-        "WNL": dict(peak=7.3e1,    width=0.0,  amp=1.0),
-        "UR":  dict(peak=7.2e3,    width=0.0,  amp=1.0),
-        "RD":  dict(peak=3.3e4,    width=0.6,  amp=1.0),
+        "LT":  dict(peak=1.7,           width=0.0,  amp=1.0),
+        "WNL": dict(peak=7.3e1,         width=0.0,  amp=1.0),
+        "UR":  dict(peak=peak_capped,   width=0.3,  amp=1.0),
+        "RD":  dict(peak=peak_capped,   width=0.6,  amp=1.0),
     }
     rd_classical_peak = 857.0 ** 2   # a0^2 omega, the uncapped RD peak (~7.3e5)
 
     # RD quantum suppression from the formula (Eq. 36) at the capped gamma.
-    g_rd = float(erber_g(chi_e(857.0, 182.0)))
+    g_rd = float(erber_g(chi_e(857.0, g_star)))
 
     curves = {}
     cols = ["omega_norm"]
@@ -67,11 +74,12 @@ def run(params):
         cols += [f"W_{key}", f"Wq_{key}"]
         data_cols += [W, Wq]
 
-    ax.text(3.3e4, 1.4, rf"$g(\chi_e)\!=\!{g_rd:.2f}$", color="#d62728",
+    ax.text(peak_capped, 1.4, rf"$g(\chi_e)\!=\!{g_rd:.2f}$", color="#d62728",
             fontsize=6.5, ha="center")
-    # mark the classical (uncapped) RD peak and the ~22x radiation-cap downshift
+    # mark the classical (uncapped) RD peak and the radiation-cap downshift
+    downshift = rd_classical_peak / peak_capped
     ax.axvline(rd_classical_peak, color="#d62728", lw=0.5, ls="--")
-    ax.annotate(r"$\times22$ downshift", xy=(3.3e4, 0.45),
+    ax.annotate(rf"$\times{downshift:.0f}$ downshift", xy=(peak_capped, 0.45),
                 xytext=(rd_classical_peak, 0.05), fontsize=6, color="#d62728",
                 ha="center", arrowprops=dict(arrowstyle="->", lw=0.7, color="#d62728"))
     ax.text(rd_classical_peak, 1.4, r"$a_0^2\omega$", color="#d62728",
