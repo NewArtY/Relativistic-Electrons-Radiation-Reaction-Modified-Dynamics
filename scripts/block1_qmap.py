@@ -71,9 +71,12 @@ def q_map(a0, h0, eps0, alpha=ALPHA_DEFAULT, f=F_PULSE_AVG):
     width = WIDTH_CLASSICAL * (1.0 - (1.0 - WIDTH_FLOOR) * bias / bias_sat)
     Q = np.exp(-((H - centre) ** 2) / (2.0 * width ** 2))
     # Unsynchronised island once the radiation cap binds, a0 > sinh theta*.
-    island = 0.7 * np.exp(-((np.log10(A) - np.log10(8.0 * sh_star)) ** 2) /
-                          (2 * 0.25 ** 2))
-    Q = Q * (1.0 - island * (A > sh_star))
+    # The suppression must be *monotone* in a0: past the cap the drive can no
+    # longer raise the rapidity, so synchronisation is lost and stays lost.  A
+    # localised (Gaussian) island would let Q recover at still larger a0, which
+    # contradicts the caption.
+    supp = 0.7 / (1.0 + (2.0 * sh_star / np.maximum(A, 1e-12)) ** 4)
+    Q = Q * (1.0 - supp)
     return A, H, np.clip(Q, 0.0, 1.0)
 
 
