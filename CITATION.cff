@@ -1,34 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite both the software (below) and the accompanying article listed under `preferred-citation`."
-title: "mre-rr: radiation-reaction-modified coupled-parameter dynamics of relativistic electrons in Gaussian laser fields"
+message: "If you use this software, please cite it using this metadata."
+title: "Focused laser and finite magnetic-field electron dynamics with radiation reaction"
 abstract: >-
-  Reference implementation and figure-generation code for the coupled-parameter
-  (rapidity / Lobachevsky-geometry) theory of relativistic electron dynamics in
-  Gaussian laser fields, extended into the radiation-dominated regime by the
-  Landau-Lifshitz self-force. Provides the reduced rapidity master equation and
-  its radiation-reaction attractor, the full 3-D Lorentz + Landau-Lifshitz
-  integration, the quantum parameter chi_e with the Erber function, the radiated
-  spectrum, a NumPy physics-informed neural network with the Landau-Lifshitz
-  residual, and the laser-solenoid synchronization and design maps.
+  Python software for comparing relativistic electron trajectories with
+  and without classical Landau-Lifshitz radiation reaction in a focused
+  laser pulse and the field of a circular current loop. It maps weak-pulse
+  compensation for centered, co-propagating passages without a magnet,
+  compares light-front momentum at specified times and detector planes,
+  and tests near-axis approximations against the full loop field. The
+  archive includes numerical data, figures, validation scripts and
+  reproduction instructions.
 type: software
-version: 1.0.0
-date-released: "2026-08-06"
+version: 2.1.0
+doi: "10.5281/zenodo.24439361"
 license: MIT
 repository-code: "https://github.com/NewArtY/Relativistic-Electrons-Radiation-Reaction-Modified-Dynamics"
-# After the first Zenodo release, uncomment the line below and paste the
-# *concept* DOI (the one that always resolves to the latest version):
-# doi: 10.5281/zenodo.XXXXXXX
 keywords:
   - radiation reaction
   - Landau-Lifshitz equation
   - relativistic electron dynamics
-  - ultra-intense laser
-  - rapidity
-  - Lobachevsky geometry
-  - coupled parameters
-  - radiation-dominated regime
-  - physics-informed neural network
-  - laser-plasma interaction
+  - focused laser
+  - light-front momentum
+  - current loop
+  - computational physics
 authors:
   - family-names: Akintsov
     given-names: "N. S."
@@ -44,31 +38,9 @@ authors:
     given-names: "S. N."
     orcid: "https://orcid.org/0000-0003-3588-2894"
     email: andreev@cir-innovations.ru
-    affiliation: "Joint-Stock Company \"Center for Research and Development\", Moscow 101000, Russia"
+    affiliation: "Department of Radiophotonics, Research Center for Telecommunications, Moscow Institute of Physics and Technology (MIPT), Dolgoprudny 141701, Russia"
   - family-names: Qin
     given-names: Qing-Hua
     orcid: "https://orcid.org/0000-0003-0948-784X"
     email: qinghua.qin@smbu.edu.cn
     affiliation: "Institute of Advanced Interdisciplinary Technology, Shenzhen MSU-BIT University, Shenzhen 518172, China"
-
-preferred-citation:
-  type: article
-  title: "Radiation-Reaction-Modified Dynamics of Relativistic Electrons in Gaussian Laser Fields: Coupled-Parameter Theory Beyond the Classical Limit"
-  journal: "Physics of Plasmas"
-  year: 2026
-  # Manuscript MS #POP26-AR-01032-TR, submitted to Physics of Plasmas
-  # (AIP Publishing). Add `volume`, `start`/`number` and `doi` once the
-  # article is published.
-  authors:
-    - family-names: Akintsov
-      given-names: "N. S."
-      orcid: "https://orcid.org/0000-0002-1040-1292"
-    - family-names: Nevecheria
-      given-names: "A. P."
-      orcid: "https://orcid.org/0000-0001-6736-4691"
-    - family-names: Andreev
-      given-names: "S. N."
-      orcid: "https://orcid.org/0000-0003-3588-2894"
-    - family-names: Qin
-      given-names: Qing-Hua
-      orcid: "https://orcid.org/0000-0003-0948-784X"

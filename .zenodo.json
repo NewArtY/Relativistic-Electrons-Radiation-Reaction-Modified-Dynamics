@@ -1,8 +1,7 @@
 {
   "upload_type": "software",
-  "title": "mre-rr: radiation-reaction-modified coupled-parameter dynamics of relativistic electrons in Gaussian laser fields",
-  "version": "1.0.0",
-  "publication_date": "2026-08-06",
+  "title": "Focused laser and finite magnetic-field electron dynamics with radiation reaction",
+  "version": "2.1.0",
   "language": "eng",
   "access_right": "open",
   "license": "mit",
@@ -19,7 +18,7 @@
     },
     {
       "name": "Andreev, S. N.",
-      "affiliation": "Joint-Stock Company \"Center for Research and Development\", Moscow 101000, Russia",
+      "affiliation": "Department of Radiophotonics, Research Center for Telecommunications, Moscow Institute of Physics and Technology (MIPT), Dolgoprudny 141701, Russia",
       "orcid": "0000-0003-3588-2894"
     },
     {
@@ -28,19 +27,15 @@
       "orcid": "0000-0003-0948-784X"
     }
   ],
-  "description": "<p>Reference implementation and figure-generation code for the article <em>\"Radiation-Reaction-Modified Dynamics of Relativistic Electrons in Gaussian Laser Fields: Coupled-Parameter Theory Beyond the Classical Limit\"</em> by N. S. Akintsov, A. P. Nevecheria, S. N. Andreev and Qing-Hua Qin, submitted to <em>Physics of Plasmas</em> (AIP Publishing).</p><p>The code extends the authors' coupled-parameter (rapidity / Lobachevsky-geometry) method into the <strong>radiation-dominated regime</strong> by adding the Landau&ndash;Lifshitz self-force, and reproduces every figure and data table of the paper. It provides:</p><ul><li>the reduced one-dimensional rapidity master equation, integrated both in laboratory time and in the retarded phase (SciPy DOP853, rtol 1e-11), together with the radiation-reaction attractor and its relaxation rate;</li><li>the full three-dimensional Lorentz + Landau&ndash;Lifshitz equations of motion in a Gaussian-envelope plane wave superposed on a co-axial solenoid field;</li><li>the quantum parameter chi_e and the Erber function used to delimit the classical validity domain;</li><li>the radiated-power spectrum with the Erber quantum correction;</li><li>a pure-NumPy physics-informed neural network (PINN) with the Landau&ndash;Lifshitz residual, benchmarked against the DOP853 reference;</li><li>the synchronization quality map Q(a0, H0) and the laser-solenoid design curve H0_opt(a0), including the absolute magnetic field in tesla.</li></ul><p>The radiation-reaction parameter is quadratic in the field amplitude, eps_rad = eps0 a0^2 with eps0 = 4 pi r_e / (3 lambda) = 1.180e-8 at lambda = 1 micron; the resulting attractor gamma* = (alpha/eps0)^(1/4) = 74.3 is independent of a0.</p><p>Pure NumPy/SciPy, no GPU required. Running <code>python scripts/make_all_figures.py</code> regenerates all seven figures (vector PDF and 600-dpi PNG) and the accompanying CSV data in about five minutes on a laptop.</p>",
+  "description": "<p>This Python package accompanies the manuscript <em>Geometric and radiative changes of electron light-front momentum in a focused laser pulse and the field of a current loop</em>. It compares single-electron trajectories computed with the Lorentz force and with the full classical Landau–Lifshitz equation. The prescribed fields are a focused Gaussian angular-spectrum laser pulse and the static magnetic field of a thin circular current loop. Plane-wave and uniform magnetic-field controls are also provided.</p><p>The code resolves the laser, magnetic and radiation-reaction contributions to changes in light-front momentum. For centered, co-propagating passages without a magnet, it maps the injection energies at which the leading weak-pulse response changes sign. It also compares trajectories at a common laboratory time and at crossings of specified detector planes, and quantifies the errors introduced by near-axis approximations to the loop field. The archive includes Python source, validation scripts, numerical data, figures and instructions for regenerating plots from the archived data or rerunning trajectory calculations.</p><p>The simulations treat a single electron in prescribed external fields and apply in the classical regime where photon recoil is negligible. The numerical comparisons refer to the launch conditions, observation times and directed detector crossings specified in the archived data. The model does not include a physical magnet driver or self-consistent plasma feedback.</p><p>This work was partially supported by the State Assignment of the Ministry of Science and Higher Education of the Russian Federation (Project No. FZEN-2023-0006), the Nantong Science and Technology Plan Project (Grant Nos. JC2020137 and JC2020138), the Key Research and Development Program of Jiangsu Province of China (Grant No. BE2021013-1), the Natural Science Foundation of Jiangsu Province (Grant No. BK20201438), and in part by the Natural Science Research Project of Jiangsu Provincial Institutions of Higher Education (Grant Nos. 20KJA510002 and 20KJB510010).</p>",
   "keywords": [
     "radiation reaction",
     "Landau-Lifshitz equation",
     "relativistic electron dynamics",
-    "ultra-intense laser",
-    "rapidity",
-    "Lobachevsky geometry",
-    "coupled parameters",
-    "radiation-dominated regime",
-    "physics-informed neural network",
-    "laser-plasma interaction",
+    "focused laser",
+    "light-front momentum",
+    "current loop",
     "computational physics"
   ],
-  "notes": "Companion code for manuscript MS #POP26-AR-01032-TR, submitted to Physics of Plasmas (AIP Publishing). Generated figures and CSV data are not stored in the repository; they are reproduced deterministically by scripts/make_all_figures.py from the configuration in params.yaml."
+  "notes": "Software version 2.1.0. The archive contains source code, numerical data, figures, validation scripts, reproduction instructions and a SHA256SUMS.txt manifest. Full trajectory scans and plot regeneration from archived data are separate workflows documented in README.md and docs/EXTENSIONS.md."
 }

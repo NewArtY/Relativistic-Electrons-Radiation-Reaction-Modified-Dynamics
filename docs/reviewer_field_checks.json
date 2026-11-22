@@ -1,0 +1,36 @@
+{
+  "valid_LL_endpoints": 241,
+  "endpoint_maxima": {
+    "E divided by a0": [
+      8.618803357359499e-05,
+      "coprop_geometry_095"
+    ],
+    "B divided by a0": [
+      8.558342283548944e-05,
+      "coprop_geometry_095"
+    ],
+    "DE divided by a0": [
+      1.4551463567184022e-06,
+      "coprop_geometry_095"
+    ],
+    "DB divided by a0": [
+      1.4618066670024251e-06,
+      "coprop_geometry_095"
+    ],
+    "loop B divided by abs b": [
+      2.0536001132903985e-14,
+      "coprop_core_001"
+    ],
+    "loop DB divided by abs b/R": [
+      1.777973804920202e-11,
+      "coprop_core_017"
+    ]
+  },
+  "unmagnetized_axial_full_exposure_CD": 0.9893248349092774,
+  "magnetized_axial_larmor_frame": {
+    "dh_laser": 1.4045825305642587,
+    "dh_loop": -69.08829389050935,
+    "loss_over_epsilon": 283.61907149599443,
+    "work_laser": 456.1229538473837
+  }
+}

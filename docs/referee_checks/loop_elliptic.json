@@ -1,0 +1,149 @@
+{
+  "grid": {
+    "grid_entries": 144,
+    "max_component_discrepancy": 1.474514954580286e-15,
+    "max_directional_discrepancy": 2.7977620220553945e-14
+  },
+  "orbits": [
+    {
+      "case": "headon_neg12",
+      "order": -1,
+      "integrated_H": 0.27880031742065897,
+      "absolute_difference": 9.594429695169993e-10,
+      "relative_difference": 3.441326687484114e-09
+    },
+    {
+      "case": "headon_neg12",
+      "order": 0,
+      "integrated_H": 0.22217043609690834,
+      "absolute_difference": 9.48804515510382e-09,
+      "relative_difference": 4.270615716018662e-08
+    },
+    {
+      "case": "headon_neg12",
+      "order": 1,
+      "integrated_H": 0.271032692083983,
+      "absolute_difference": 7.994329920268939e-09,
+      "relative_difference": 2.94958150420875e-08
+    },
+    {
+      "case": "headon_neg12",
+      "order": 2,
+      "integrated_H": 0.27826025320922215,
+      "absolute_difference": 5.207889286484857e-09,
+      "relative_difference": 1.871589392984337e-08
+    },
+    {
+      "case": "headon_neg40",
+      "order": -1,
+      "integrated_H": 0.4915381076744922,
+      "absolute_difference": 3.8029740467848683e-10,
+      "relative_difference": 7.736885483242334e-10
+    },
+    {
+      "case": "headon_neg40",
+      "order": 0,
+      "integrated_H": 0.5318827796513723,
+      "absolute_difference": 4.1186443144880514e-10,
+      "relative_difference": 7.743518826416859e-10
+    },
+    {
+      "case": "headon_neg40",
+      "order": 1,
+      "integrated_H": 0.4922803638679488,
+      "absolute_difference": 3.7874120506486975e-10,
+      "relative_difference": 7.693607812840842e-10
+    },
+    {
+      "case": "headon_neg40",
+      "order": 2,
+      "integrated_H": 0.4914200313508752,
+      "absolute_difference": 3.78639730680419e-10,
+      "relative_difference": 7.705012144729029e-10
+    },
+    {
+      "case": "headon_neg160",
+      "order": -1,
+      "integrated_H": 0.8136915475147254,
+      "absolute_difference": 1.1231904295527784e-11,
+      "relative_difference": 1.3803638896924241e-11
+    },
+    {
+      "case": "headon_neg160",
+      "order": 0,
+      "integrated_H": 0.8181988197851942,
+      "absolute_difference": 1.0842104991581891e-11,
+      "relative_difference": 1.3251186300029928e-11
+    },
+    {
+      "case": "headon_neg160",
+      "order": 1,
+      "integrated_H": 0.8137101252645011,
+      "absolute_difference": 1.1232459407040096e-11,
+      "relative_difference": 1.3804005945279184e-11
+    },
+    {
+      "case": "headon_neg160",
+      "order": 2,
+      "integrated_H": 0.8136912716253779,
+      "absolute_difference": 1.1238565633675535e-11,
+      "relative_difference": 1.3811830144215344e-11
+    },
+    {
+      "case": "headon_exterior",
+      "order": -1,
+      "integrated_H": -0.006767991859650431,
+      "absolute_difference": 1.8648374563307035e-09,
+      "relative_difference": 2.7553785655119546e-07
+    },
+    {
+      "case": "headon_exterior",
+      "order": 0,
+      "integrated_H": 0.30653295015934806,
+      "absolute_difference": 1.1630194862721766e-08,
+      "relative_difference": 3.7941090559477045e-08
+    },
+    {
+      "case": "headon_exterior",
+      "order": 1,
+      "integrated_H": 0.9854431740722233,
+      "absolute_difference": 2.1464325228315317e-07,
+      "relative_difference": 2.1781388432971318e-07
+    },
+    {
+      "case": "headon_exterior",
+      "order": 2,
+      "integrated_H": -37.36569551126259,
+      "absolute_difference": 1.31248221180158e-07,
+      "relative_difference": 3.512532547443455e-09
+    },
+    {
+      "case": "coprop",
+      "order": -1,
+      "integrated_H": -0.049334456077123195,
+      "absolute_difference": 1.6230385091464683e-11,
+      "relative_difference": 3.289868053157767e-10
+    },
+    {
+      "case": "coprop",
+      "order": 0,
+      "integrated_H": -0.04932208364263226,
+      "absolute_difference": 1.623444434439847e-11,
+      "relative_difference": 3.291516325094908e-10
+    },
+    {
+      "case": "coprop",
+      "order": 1,
+      "integrated_H": -0.049334455080841104,
+      "absolute_difference": 1.62329039099518e-11,
+      "relative_difference": 3.2903786793009586e-10
+    },
+    {
+      "case": "coprop",
+      "order": 2,
+      "integrated_H": -0.04933445607734248,
+      "absolute_difference": 1.623265410977126e-11,
+      "relative_difference": 3.2903279788195344e-10
+    }
+  ]
+}

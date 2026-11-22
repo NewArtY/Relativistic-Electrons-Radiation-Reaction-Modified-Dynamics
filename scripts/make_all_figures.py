@@ -1,6 +1,6 @@
 """Run every simulation block and regenerate all figures and data tables.
 
-Usage:  python scripts/make_all_figures.py
+Usage:  python scripts/make_all_figures.py --legacy-unvalidated
 The recommended order (cheap analytic blocks first, PINN last) follows the plan
 of simulation; intermediate ``.npz`` snapshots are written to ``tmp/`` so a run
 can be resumed after an interruption.
@@ -30,6 +30,13 @@ ORDER = [
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Historical, unvalidated reduced-model outputs")
+    parser.add_argument("--legacy-unvalidated", action="store_true", help="explicitly run the withdrawn legacy workflow")
+    args = parser.parse_args()
+    if not args.legacy_unvalidated:
+        parser.error("Historical outputs are unvalidated. Use the focused workflow in README.md; pass --legacy-unvalidated only for historical use.")
+    print("WARNING: historical unvalidated reduced-model results")
     params = cm.load_params()
     t0 = time.time()
     for name, mod in ORDER:

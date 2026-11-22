@@ -1,0 +1,5 @@
+# Preserve the bytes of the archived research outputs across checkouts.
+data/focused_rr/** -text
+figures/focused_rr/** -text
+docs/referee_checks/*.json -text
+docs/reviewer_field_checks.json -text

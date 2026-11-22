@@ -1,0 +1,30 @@
+{
+  "polynomial": {
+    "direction_stencil": 6.038919364570461e-13,
+    "divergence": 5.551115123125783e-17,
+    "analytic_curl_remainder_error": 5.551115123125783e-17,
+    "on_axis_field": 1.1102230246251565e-16,
+    "elliptic_field_max_abs_component_error": 2.2447321779139884e-15,
+    "observed_radial_orders_at_Z0": [
+      2.010208243670748,
+      4.010585633527831,
+      6.0107178763577185
+    ]
+  },
+  "rhs_max_abs_difference": 0.0,
+  "exact_loop_archived_differences": {
+    "h": 0.0,
+    "phase": 0.0,
+    "dh_loop": 0.0,
+    "dh_derivative": 0.0,
+    "dh_quadratic": 0.0,
+    "dh_friction": 0.0,
+    "dh_laser": 0.0,
+    "work_laser": 0.0,
+    "work_rr": 0.0,
+    "nfev": 0.0,
+    "max_radius": 0.0,
+    "min_wire_distance": 0.0,
+    "gamma": 0.0
+  }
+}

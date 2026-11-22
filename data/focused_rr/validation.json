@@ -1,0 +1,62 @@
+{
+  "plane_lorentz": {
+    "relative_h_error": 0.0,
+    "absolute_transverse_error": 1.055510114704794e-10,
+    "h_final": 199.99499987499377,
+    "gamma_final": 100.0
+  },
+  "plane_ll": {
+    "relative_h_error": 8.881784197001252e-16,
+    "absolute_transverse_error": 9.198707481218267e-11,
+    "h_final": 164.48269131385888,
+    "gamma_final": 82.24438551142936,
+    "max_derivative_boundary_term": 0.0001821642582253276
+  },
+  "uniform_cases": {
+    "forced_gyro_transverse_error": 1.2106810382078526e-12,
+    "axial_lorentz_h_error": 8.881784197001252e-16,
+    "axial_ll_h_error": 3.569915223893341e-15,
+    "pure_b_gamma_error": 3.693934047532821e-12,
+    "pure_b_transverse_error": 8.278849770692386e-10
+  },
+  "fields": {
+    "focal_electric_norm_error": 2.531308496145357e-14,
+    "focal_defect_analytic_error": 2.2631825883842605e-14,
+    "loop_b_elliptic_error": 2.489328188026718e-16,
+    "loop_derivative_elliptic_error": 2.1080882807618384e-13,
+    "laser_derivative_fd_error": 9.026168701353754e-12,
+    "vacuum_maxwell_fd_error": 2.255085007618618e-12,
+    "covariant_force_error": 1.6653345369377348e-16,
+    "covariant_h_rr_error": 1.6940658945086007e-21,
+    "filament_guard": true
+  },
+  "state_and_balances": {
+    "final_event_difference": {
+      "x": 6.49819753562042e-10,
+      "y": 9.600285011401866e-10,
+      "z": 5.275069270282984e-11,
+      "px": 1.9327317524187038e-12,
+      "py": 4.693578858905312e-12,
+      "pz": 3.248956659263058e-12,
+      "gamma": 3.6077807408219087e-12,
+      "h": 3.5994818237128356e-13,
+      "work_laser": 2.3514523661560816e-12,
+      "dh_laser": 3.617991323201508e-13,
+      "dh_loop": 2.8978555666192563e-15,
+      "dh_signed": 2.662487596655058e-22,
+      "work_rr": 3.2584298689688866e-20,
+      "radiation_cross": 3.172237649140861e-22
+    },
+    "exact_internal_balances": {
+      "max_abs_energy_error": 7.008048948032806e-14,
+      "max_abs_h_error": 1.5537504067857282e-15,
+      "max_abs_work_identity_error": 4.311430774403717e-20,
+      "max_abs_h_identity_error": 8.796354382746958e-23
+    }
+  },
+  "axial_weak_feedback": {
+    "real_field_stencil_coefficient": 0.044645262577784534,
+    "angular_weak_response_reference": 0.04464526257749115,
+    "absolute_error": 2.933833731511015e-13
+  }
+}

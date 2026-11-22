@@ -1,0 +1,84 @@
+{
+  "max_free_crossing_time_error": 1.7763568394002505e-15,
+  "returning_orbit": {
+    "turn_times": [
+      -2.9423368112153994,
+      21.267267193247665
+    ],
+    "negative_crossings": {
+      "0.0": [
+        39.484737360021725
+      ],
+      "-90.0": [
+        143.40778581528633
+      ],
+      "-500.0": []
+    }
+  },
+  "terminal_references": [
+    {
+      "family": "coprop",
+      "rr": false,
+      "plane": 960.0,
+      "absolute_differences": {
+        "time": 0.0,
+        "z": 0.0,
+        "h": 0.0,
+        "gamma": 0.0,
+        "dh_laser": 0.0,
+        "dh_loop": 0.0,
+        "dh_rr": 0.0,
+        "work_laser": 0.0,
+        "work_rr": 0.0
+      }
+    },
+    {
+      "family": "coprop",
+      "rr": true,
+      "plane": 960.0,
+      "absolute_differences": {
+        "time": 0.0,
+        "z": 0.0,
+        "h": 0.0,
+        "gamma": 0.0,
+        "dh_laser": 0.0,
+        "dh_loop": 0.0,
+        "dh_rr": 0.0,
+        "work_laser": 0.0,
+        "work_rr": 0.0
+      }
+    },
+    {
+      "family": "headon",
+      "rr": false,
+      "plane": -320.0,
+      "absolute_differences": {
+        "time": 0.0,
+        "z": 0.0,
+        "h": 0.0,
+        "gamma": 0.0,
+        "dh_laser": 0.0,
+        "dh_loop": 0.0,
+        "dh_rr": 0.0,
+        "work_laser": 0.0,
+        "work_rr": 0.0
+      }
+    },
+    {
+      "family": "headon",
+      "rr": true,
+      "plane": -320.0,
+      "absolute_differences": {
+        "time": 0.0,
+        "z": 0.0,
+        "h": 0.0,
+        "gamma": 0.0,
+        "dh_laser": 0.0,
+        "dh_loop": 0.0,
+        "dh_rr": 0.0,
+        "work_laser": 0.0,
+        "work_rr": 0.0
+      }
+    }
+  ]
+}

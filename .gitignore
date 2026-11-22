@@ -15,6 +15,9 @@ figures/*.png
 figures/*.pdf
 tmp/
 
+# Generated validation report
+/tests/reviewer_field_checks.json
+
 # OS / editor
 .DS_Store
 *.swp
